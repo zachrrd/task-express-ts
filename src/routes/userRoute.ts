@@ -8,8 +8,8 @@ import {
 const router = Router();
 
 // Endpoint diletakkan langsung di sini
-router.get("/hello", getHello);
-router.get("/profile/:name", getProfileByName);
-router.post("/login", postLogin);
+router.get("/", getHello);
+router.get("/:name", getProfileByName);
+router.post("/", postLogin);
 
 export default router;

@@ -1,15 +1,10 @@
 import { Router } from "express";
-import {
-  getHello,
-  getProfileByName,
-  postLogin,
-} from "../controllers/userController";
+import { createUser, getAllUsers } from "../controllers/userController";
 
 const router = Router();
 
-// Endpoint diletakkan langsung di sini
-router.get("/", getHello);
-router.get("/:name", getProfileByName);
-router.post("/", postLogin);
+// Endpoint POST /users dan GET /users
+router.post("/", createUser);
+router.get("/", getAllUsers);
 
 export default router;

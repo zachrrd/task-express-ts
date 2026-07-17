@@ -1,7 +1,6 @@
 import express from "express";
 import mainRoute from "./routes/index";
 import { logMiddleware } from "./middlewares/logMiddleware";
-import { apiKeyMiddleware } from "./middlewares/apiKeyMiddleware";
 import { errorHandler } from "./middlewares/errorHandler";
 
 const app = express();
@@ -12,8 +11,8 @@ app.use(express.json());
 // Gunakan logMiddleware secara global di sini
 app.use(logMiddleware);
 
-// Endpoint utama dengan prefix /api dan validasi API Key
-app.use("/api", apiKeyMiddleware, mainRoute);
+// Endpoint utama dengan prefix /api
+app.use("/api", mainRoute);
 
 // Global Error Handler di bagian paling bawah
 app.use(errorHandler);

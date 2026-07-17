@@ -1,17 +1,13 @@
 import { Router } from "express";
-import {
-  createUser,
-  getAllUsers,
-  transferPoint,
-} from "../controllers/userController";
+import { transferPoint, getProfile } from "../controllers/userController";
 import { validate } from "../middlewares/validate";
 import { transferSchema } from "../validations/transferSchema";
+import { authentication } from "../middlewares/authMiddleware";
 
 const router = Router();
 
-// Endpoint POST /users dan GET /users
-router.post("/", createUser);
-router.get("/", getAllUsers);
-router.post("/transfer", validate(transferSchema), transferPoint);
+
+router.get("/", authentication, getProfile); 
+router.post("/transfer", authentication, validate(transferSchema), transferPoint);
 
 export default router;

@@ -16,6 +16,7 @@ model Product {
   name String
   price Int
   description String?
+  image String?
   createdAt DateTime@default(now())
   userId  Int
   author User @relation(fields: [userId], references: [id])
@@ -26,6 +27,8 @@ model User {
   name String
   email String @unique
   password String
+  role String @default("USER")
+  profilePicture String?
   products Product[]
   points Int @default(0)
   createdAt DateTime @default(now())

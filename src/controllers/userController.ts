@@ -82,3 +82,34 @@ export const transferPoint = async (req: Request, res: Response, next: NextFunct
       next(error);
     }
 };
+
+// Controller untuk mengambil profil user yang sedang login
+export const getProfile = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    // Ambil ID dari token JWT yang sudah di-decode oleh authMiddleware
+    const userId = (req as any).user.id;
+
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        profilePicture: true,
+        points: true
+      }
+    });
+
+    if (!user) {
+      throw { statusCode: 404, message: "User tidak ditemukan" };
+    }
+
+    return res.status(200).json({
+      message: "Profile fetched successfully!",
+      data: user,
+    });
+  } catch (error) {
+    next(error);
+  }
+};

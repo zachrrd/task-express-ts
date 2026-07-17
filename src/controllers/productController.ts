@@ -4,7 +4,9 @@ import prisma from "../lib/prisma";
 // Controller untuk membuat produk baru
 export const createProduct = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { name, price, description, userId } = req.body;
+    const { name, price, description } = req.body;
+    const userId = (req as any).user.id;
+    const image = req.file ? req.file.filename : null;
 
     // Validasi dasar menggunakan throw
     if (!userId) {
@@ -17,6 +19,7 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
         price: Number(price), 
         description: description,
         userId: Number(userId),
+        image,
       },
     });
 
